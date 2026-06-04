@@ -1,0 +1,79 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  --font-sans: var(--font-sans);
+  --color-surface: #334155;
+  --color-accent: #ec4899;
+  --color-void: #06080f;
+  --color-bg: #080b14;
+  --color-success: #10b981;
+}
+
+html { color-scheme: dark; }
+
+body {
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+  overflow-x: hidden;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+@media (orientation: landscape) {
+  body {
+    padding-left: max(env(safe-area-inset-left), 16px);
+    padding-right: max(env(safe-area-inset-right), 16px);
+  }
+}
+
+@supports (height: 100dvh) { .h-screen-safe { height: 100dvh; } }
+@supports not (height: 100dvh) { .h-screen-safe { height: 100vh; } }
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.03; transform: scale(1); }
+  50% { opacity: 0.07; transform: scale(1.08); }
+}
+.breathing-orb {
+  position: fixed; border-radius: 50%;
+  filter: blur(100px); pointer-events: none;
+  animation: breathe 8s ease-in-out infinite;
+}
+
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (hover: none) { .touch-show { opacity: 1 !important; } }
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+.scanline::after {
+  content: ''; position: fixed; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(236,72,153,0.12), transparent);
+  animation: scanline 6s linear infinite; pointer-events: none; z-index: 40;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .breathing-orb { display: none; }
+}
+
+:focus-visible { outline: 2px solid rgba(236,72,153,0.7); outline-offset: 2px; border-radius: 8px; }
+::selection { background: rgba(236,72,153,0.3); }
+
+:root {
+  --bg-base: #080b14;
+  --accent: #ec4899;
+  --text-primary: #f1f5f9;
+}
+
+@keyframes gh-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(1.35); }
+}
